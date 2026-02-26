@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda de Contactos Pro</title>
+  <!-- Enlazamos la hoja de estilos principal de la agenda. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="agenda" aria-label="Agenda de contactos">
+      <header class="encabezado">
+        <div>
+          <p class="kicker">Organizacion Personal</p>
+          <h1>Agenda de Contactos</h1>
+          <p class="intro">Registra, edita y administra tus contactos sin perder informacion.</p>
+        </div>
+
+        <!-- Boton para alternar entre modo oscuro y modo claro. -->
+        <button id="theme-toggle" class="btn btn-theme" type="button" aria-label="Cambiar tema">
+          <span id="theme-toggle-text">Modo claro</span>
+        </button>
+      </header>
+
+      <section class="panel" aria-label="Formulario de contacto">
+        <h2 id="form-title">Nuevo contacto</h2>
+
+        <!-- Formulario principal para alta y edicion de contactos. -->
+        <form id="contact-form" novalidate>
+          <!-- Campo oculto para distinguir entre crear y editar. -->
+          <input id="contact-id" type="hidden">
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="first-name">Nombre</label>
+              <input id="first-name" name="first_name" type="text" maxlength="40" required placeholder="Ej: Brenda">
+            </div>
+
+            <div class="field">
+              <label for="last-name">Apellido</label>
+              <input id="last-name" name="last_name" type="text" maxlength="40" required placeholder="Ej: Morales">
+            </div>
+
+            <div class="field">
+              <label for="nickname">Apodo</label>
+              <input id="nickname" name="nickname" type="text" maxlength="35" placeholder="Ej: Bren">
+            </div>
+
+            <div class="field">
+              <label for="phone-main">Telefono principal</label>
+              <input id="phone-main" name="phone_main" type="tel" maxlength="25" required placeholder="Ej: +52 55 1234 5678">
+            </div>
+
+            <div class="field">
+              <label for="phone-alt">Telefono secundario</label>
+              <input id="phone-alt" name="phone_alt" type="tel" maxlength="25" placeholder="Ej: +52 33 9876 5432">
+            </div>
+
+            <div class="field">
+              <label for="email">Correo electronico</label>
+              <input id="email" name="email" type="email" maxlength="90" placeholder="Ej: brenda@email.com">
+            </div>
+
+            <div class="field field-span-2">
+              <label for="address">Direccion</label>
+              <input id="address" name="address" type="text" maxlength="120" required placeholder="Ej: Av. Central 123, Colonia Centro">
+            </div>
+
+            <div class="field">
+              <label for="city">Ciudad</label>
+              <input id="city" name="city" type="text" maxlength="50" required placeholder="Ej: Ciudad de Mexico">
+            </div>
+
+            <div class="field">
+              <label for="state">Estado / Provincia</label>
+              <input id="state" name="state" type="text" maxlength="50" required placeholder="Ej: CDMX">
+            </div>
+
+            <div class="field">
+              <label for="postal-code">Codigo postal</label>
+              <input id="postal-code" name="postal_code" type="text" maxlength="12" required placeholder="Ej: 01010">
+            </div>
+
+            <div class="field">
+              <label for="country">Pais</label>
+              <input id="country" name="country" type="text" maxlength="50" required placeholder="Ej: Mexico">
+            </div>
+
+            <div class="field">
+              <label for="company">Empresa</label>
+              <input id="company" name="company" type="text" maxlength="70" placeholder="Ej: Studio Norte">
+            </div>
+
+            <div class="field">
+              <label for="position">Cargo</label>
+              <input id="position" name="position" type="text" maxlength="60" placeholder="Ej: Disenadora UX">
+            </div>
+
+            <div class="field">
+              <label for="birthday">Fecha de nacimiento</label>
+              <input id="birthday" name="birthday" type="date">
+            </div>
+
+            <div class="field">
+              <label for="website">Sitio web</label>
+              <input id="website" name="website" type="url" maxlength="120" placeholder="Ej: https://mi-sitio.com">
+            </div>
+
+            <div class="field field-span-2">
+              <label for="notes">Notas</label>
+              <textarea id="notes" name="notes" rows="3" maxlength="220" placeholder="Detalles adicionales del contacto"></textarea>
+            </div>
+          </div>
+
+          <p class="hint">Campos obligatorios: nombre, apellido, telefono principal, direccion, ciudad, estado, codigo postal y pais.</p>
+
+          <div class="form-actions">
+            <button id="save-btn" class="btn btn-primary" type="submit">Guardar contacto</button>
+            <button id="cancel-edit-btn" class="btn btn-ghost" type="button" hidden>Cancelar edicion</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-label="Control y lista de contactos">
+        <!-- Barra de herramientas para buscar, filtrar y ordenar contactos. -->
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Buscar por nombre, correo, telefono, empresa o ciudad">
+
+          <select id="filter" aria-label="Filtro de contactos">
+            <option value="all">Todos</option>
+            <option value="favorites">Solo favoritos</option>
+          </select>
+
+          <select id="sort" aria-label="Orden de contactos">
+            <option value="recent">Mas recientes</option>
+            <option value="name-asc">Nombre A - Z</option>
+            <option value="name-desc">Nombre Z - A</option>
+          </select>
+        </div>
+
+        <!-- Resumen dinamico con totales. -->
+        <div class="stats" aria-live="polite">
+          <p>Total: <strong id="total-count">0</strong></p>
+          <p>Favoritos: <strong id="favorite-count">0</strong></p>
+        </div>
+
+        <!-- Lista donde se pintan los contactos desde JavaScript. -->
+        <ul id="contact-list" class="contact-list" aria-live="polite"></ul>
+      </section>
+    </section>
+  </main>
+
+  <!-- Libreria SweetAlert2 para alertas visuales amigables. -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Archivo JavaScript con toda la funcionalidad de la agenda. -->
+  <script src="script.js"></script>
+</body>
+</html>
